@@ -445,13 +445,15 @@ jobs:
       run: '& "$env:GITHUB_WORKSPACE/deploy/data-repo/steps/installer-7.ps1"; if ($LASTEXITCODE) { exit $LASTEXITCODE }'
     - shell: pwsh
       run: '& "$env:GITHUB_WORKSPACE/deploy/data-repo/steps/installer-8.ps1"; if ($LASTEXITCODE) { exit $LASTEXITCODE }'
+    - shell: pwsh
+      run: '& "$env:GITHUB_WORKSPACE/deploy/data-repo/steps/installer-9.ps1"; if ($LASTEXITCODE) { exit $LASTEXITCODE }'
     - id: setup
       if: inputs.release != '' || startsWith(github.ref, 'refs/tags/v')
       shell: pwsh
-      run: '& "$env:GITHUB_WORKSPACE/deploy/data-repo/steps/installer-9.ps1"; if ($LASTEXITCODE) { exit $LASTEXITCODE }'
+      run: '& "$env:GITHUB_WORKSPACE/deploy/data-repo/steps/installer-10.ps1"; if ($LASTEXITCODE) { exit $LASTEXITCODE }'
     - if: inputs.release != '' || startsWith(github.ref, 'refs/tags/v')
       shell: bash
-      run: bash "$GITHUB_WORKSPACE/deploy/data-repo/steps/installer-10.sh"
+      run: bash "$GITHUB_WORKSPACE/deploy/data-repo/steps/installer-11.sh"
     - if: inputs.release != '' || startsWith(github.ref, 'refs/tags/v')
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
       with:
